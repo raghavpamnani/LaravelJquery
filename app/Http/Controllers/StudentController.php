@@ -101,12 +101,18 @@ class StudentController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request)
+    public function update(Request $request, $id)
     {
+        $request->validate([
+            'first_name' => 'required',
+            'last_name' => 'required',
+            'sex_id' => 'required',
+        ]);
+
         $data = ['first_name'=>$request->first_name,
                  'last_name'=>$request->last_name,
                  'sex_id'=>$request->sex_id];
-        DB::table('students')->where('id',$request->id)->update($data);
+        DB::table('students')->where('id',$id)->update($data);
         return redirect('/students/list');
     }
     

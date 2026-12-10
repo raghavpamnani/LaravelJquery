@@ -46,9 +46,20 @@ class StudentPagesTest extends TestCase
             ->assertRedirect('/students/list');
         $student = Student::where('first_name', 'Alan')->firstOrFail();
 
-        $this->get('/students/edit/'.$student->id)->assertOk()->assertSee('Turing');
+        $this->get('/students/edit/'.$student->id)->assertOk()->assertSee('Turing')
+            ->assertSee('/students/update/'.$student->id, false);
 
-        $this->get('/students/delete/'.$student->id)->assertRedirect();
+        $this->post('/students/update/'.$student->id, ['first_name' => 'Alan M.', 'last_name' => 'Turing', 'sex_id' => 1])
+            ->assertRedirect('/students/list');
+        $this->assertDatabaseHas('students', ['id' => $student->id, 'first_name' => 'Alan M.']);
+
+        $this->post('/students/update/'.$student->id, ['first_name' => ''])->assertSessionHasErrors('first_name');
+
+        // Deleting must be a POST (CSRF-protected), not a plain link.
+        $this->get('/students/delete/'.$student->id)->assertStatus(405);
+        $this->assertDatabaseHas('students', ['id' => $student->id]);
+
+        $this->post('/students/delete/'.$student->id)->assertRedirect();
         $this->assertDatabaseMissing('students', ['id' => $student->id]);
     }
 
