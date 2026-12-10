@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Sex;
-use DB;
-use Validator;
-use App\Student;
+use App\Models\Sex;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use App\Models\Student;
 
 class StudentController extends Controller
 {
@@ -41,7 +41,7 @@ class StudentController extends Controller
 
     public function save(Request $request)
     {
-        $this->validate($request, [
+        $request->validate([
         'first_name' => 'required',
         'last_name' => 'required',
         'sex_id' => 'required',

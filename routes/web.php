@@ -1,14 +1,16 @@
 <?php
 
+use App\Http\Controllers\AjaxController;
+use App\Http\Controllers\DatatableController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\StudentController;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
 */
 
 Route::get('/', function () {
@@ -17,43 +19,36 @@ Route::get('/', function () {
 
 Auth::routes();
 
-Route::get('/home', 'HomeController@index')->name('home');
+Route::get('/home', [HomeController::class, 'index'])->name('home');
 
-Route::get('/students/list','StudentController@index');
+Route::get('/students/list', [StudentController::class, 'index']);
 
-Route::get('/students/insert','StudentController@insert');
+Route::get('/students/insert', [StudentController::class, 'insert']);
 
-Route::get('/students/edit/{id}','StudentController@edit');
+Route::get('/students/edit/{id}', [StudentController::class, 'edit']);
 
-Route::post('/students/save','StudentController@save');
+Route::post('/students/save', [StudentController::class, 'save']);
 
-Route::get('/students/delete/{id}','StudentController@delete');
+Route::get('/students/delete/{id}', [StudentController::class, 'delete']);
 
-Route::post('/students/update','StudentController@update');
+Route::post('/students/update', [StudentController::class, 'update']);
 
 //-----------------------------Ajax------------------------
 
-Route::get('students','AjaxController@index');
+Route::get('students', [AjaxController::class, 'index']);
 
-Route::get('/students/read-data','AjaxController@readData');
+Route::get('/students/read-data', [AjaxController::class, 'readData']);
 
-Route::post('/students/store','AjaxController@store');
+Route::post('/students/store', [AjaxController::class, 'store']);
 
-Route::post('/students/destroy','AjaxController@destroy');
+Route::post('/students/destroy', [AjaxController::class, 'destroy']);
 
-Route::get('/students/edit','AjaxController@edit');
+Route::get('/students/edit', [AjaxController::class, 'edit']);
 
-Route::post('/students/update','AjaxController@update');
+Route::post('/students/update', [AjaxController::class, 'update']);
 
-Route::get('/students/pagination','AjaxController@pagination');
+Route::get('/students/pagination', [AjaxController::class, 'pagination']);
 
-Route::get('/students/page/ajax','AjaxController@studentPage');
+Route::get('/students/page/ajax', [AjaxController::class, 'studentPage']);
 
-Route::get('/datatable','DatatableController@index');
-
-
-
-
-
-
-
+Route::get('/datatable', [DatatableController::class, 'index']);
