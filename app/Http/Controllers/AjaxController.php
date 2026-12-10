@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Student;
-use App\Sex;
+use App\Models\Student;
+use App\Models\Sex;
 
 class AjaxController extends Controller
 {
