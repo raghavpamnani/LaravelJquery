@@ -28,7 +28,7 @@
                                 <td>{{ $stu->last_name }}</td>
                                 <td>{{ $stu->full_name }}</td>
                                 <td>{{ $stu->sex }}</td>
-                                <td><a href="{{ URL::to('students/edit',$stu->id) }}">Edit</a> | <a href="{{ URL::to('students/delete',$stu->id) }}" onclick="return confirm('Are You Sure To Delete?')">Delete</a></td>
+                                <td><a href="{{ URL::to('students/edit',$stu->id) }}">Edit</a> | <form action="{{ URL::to('students/delete', $stu->id) }}" method="POST" style="display:inline" onsubmit="return confirm('Are You Sure To Delete?')">{{ csrf_field() }}<button type="submit" class="btn btn-link" style="padding:0;vertical-align:baseline">Delete</button></form></td>
                             </tr>
                             @endforeach
                         </tbody>

@@ -29,9 +29,9 @@ Route::get('/students/edit/{id}', [StudentController::class, 'edit']);
 
 Route::post('/students/save', [StudentController::class, 'save']);
 
-Route::get('/students/delete/{id}', [StudentController::class, 'delete']);
+Route::post('/students/delete/{id}', [StudentController::class, 'delete']);
 
-Route::post('/students/update', [StudentController::class, 'update']);
+Route::post('/students/update/{id}', [StudentController::class, 'update']);
 
 //-----------------------------Ajax------------------------
 

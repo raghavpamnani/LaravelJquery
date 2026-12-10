@@ -7,9 +7,8 @@
 <body>
    <h1>Edit Student</h1>
    <hr>
-   <form action="{{ URL::to('/students/update') }}" method="POST">
+   <form action="{{ URL::to('/students/update', $id) }}" method="POST">
    	    {{ csrf_field() }}
-   	    <input type="hidden" name="id" value="{{ $id }}">
    	   	<table> 
                <tr>
                	     <td>First Name</td>
